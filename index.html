@@ -295,6 +295,67 @@
   #fr-wrap{background:#dfe5ee; border-radius:12px; padding:16px 8px; overflow:hidden;}
   #fr-scale{transform-origin:top left;}
   #fr-frame{width:816px; border:0; display:block; background:transparent;}
+  /* ===== Caja chica ===== */
+  .cc-top{display:grid; grid-template-columns:minmax(250px,320px) minmax(0,1fr); gap:14px; margin-bottom:14px; align-items:stretch;}
+  .cc-gauge{background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px 12px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+  .cc-gauge .t{font-size:10.5px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:var(--muted); margin-bottom:2px;}
+  .cc-gauge svg{width:100%; max-width:250px; height:auto; display:block;}
+  .cc-gauge .big{font:800 27px/1 'Bricolage Grotesque',sans-serif; color:var(--navy-900); margin-top:-34px;}
+  .cc-gauge .sub{font-size:11.5px; color:var(--muted); margin-top:4px;}
+  .cc-gauge .cc-est{margin-top:8px; font-size:11px; font-weight:800; padding:4px 11px; border-radius:99px;}
+  .cc-est.ok{background:#E3F6EC; color:#12744b;} .cc-est.warn{background:#FFF1D1; color:#8a5d00;} .cc-est.bad{background:#FDE5E3; color:#a8322b;}
+  .cc-kpis{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-content:stretch;}
+  .cc-kpis .kpi-card{display:flex; flex-direction:column; justify-content:center;}
+  .cc-kpis .kpi-card .ks{font-size:11px; color:var(--muted); margin-top:3px;}
+  .cc-kpis .kpi-card.a{border-left:4px solid var(--teal);} .cc-kpis .kpi-card.b{border-left:4px solid #3B5B94;}
+  .cc-kpis .kpi-card.c{border-left:4px solid var(--warn);} .cc-kpis .kpi-card.d{border-left:4px solid #E0703F;}
+  .cc-alert{display:flex; gap:12px; align-items:center; flex-wrap:wrap; border-radius:12px; padding:11px 14px; margin-bottom:14px; font-size:12.5px; border:1px solid;}
+  .cc-alert.warn{background:#FFF8E5; border-color:#F0D58A; color:#6b4b00;} .cc-alert.bad{background:#FDEEED; border-color:#F2B8B3; color:#8e2620;} .cc-alert.info{background:#EAF3FF; border-color:#B9D4F5; color:#1d4f8c;}
+  .cc-alert .grow{flex:1; min-width:200px;} .cc-alert b{font-weight:800;}
+  .cc-split{display:grid; grid-template-columns:300px minmax(0,1fr); gap:16px; align-items:start;}
+  .cc-split>div{min-width:0;}
+  .cc-formbox{background:var(--bg); border:1.5px solid var(--border); border-radius:12px; padding:14px; position:sticky; top:10px;}
+  .cc-tabs{display:flex; gap:4px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:3px; margin-bottom:12px;}
+  .cc-tabs button{flex:1; border:0; background:transparent; padding:8px 6px; border-radius:7px; font:700 12px 'Instrument Sans',sans-serif; cursor:pointer; color:var(--muted);}
+  .cc-tabs button.on{background:linear-gradient(135deg,var(--teal),#22a8a8); color:var(--navy-900);}
+  .cc-formbox .gf>label{font-size:10px; color:var(--muted); letter-spacing:.5px; text-transform:uppercase; font-weight:700; display:block; margin-bottom:5px;}
+  .cc-formbox .gf input:not([type=radio]):not([type=file]),.cc-formbox .gf select,.cc-formbox .gf textarea{width:100%; background:#fff; padding:9px 10px; font-size:12.5px; border:1px solid var(--border); border-radius:8px; font-family:inherit; color:var(--ink);}
+  .cc-formbox .gf{margin-bottom:11px;} .cc-formbox .gf textarea{resize:vertical; min-height:54px;}
+  .cc-formbox .row2{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .cc-hint{font-size:11.5px; margin-top:5px; color:var(--muted);} .cc-hint.bad{color:#b03029; font-weight:700;} .cc-hint.ok{color:#12744b; font-weight:700;}
+  .cc-chips{display:flex; gap:6px; flex-wrap:wrap;}
+  .cc-chip{display:inline-flex; align-items:center; gap:6px; padding:7px 10px; border:1.5px solid var(--border); border-radius:99px; font-size:11.5px; font-weight:700; cursor:pointer; background:#fff; color:var(--navy-900);}
+  .cc-chip input{display:none;} .cc-chip.on{border-color:var(--teal); background:#E6F8F8; color:#0B6E6E;}
+  .cc-file{display:flex; align-items:center; gap:8px; border:1.5px dashed #B9C4D6; background:#fff; border-radius:9px; padding:9px 10px; font-size:12px; color:var(--muted); cursor:pointer;}
+  .cc-file:hover{border-color:var(--teal);} .cc-file input{display:none;} .cc-file.has{border-style:solid; border-color:var(--teal); color:#0B6E6E; font-weight:700;}
+  .cc-side{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin-bottom:6px;}
+  .cc-box{background:#fff; border:1px solid var(--border); border-radius:12px; padding:13px 14px;}
+  .cc-box .t{font-size:11px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:6px;}
+  .cc-bar{margin-bottom:9px;} .cc-bar .l{display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;} .cc-bar .l span:last-child{font-weight:800; color:var(--navy-900);}
+  .cc-bar .tr{height:7px; background:#EEF1F6; border-radius:99px; overflow:hidden;} .cc-bar .tr i{display:block; height:100%; background:linear-gradient(90deg,var(--teal),#3B5B94); border-radius:99px;}
+  .cc-pend{display:flex; justify-content:space-between; gap:8px; font-size:12px; padding:6px 0; border-bottom:1px solid #EEF1F6;} .cc-pend:last-child{border-bottom:0;}
+  .cc-pend small{display:block; color:var(--muted); font-size:10.5px;} .cc-pend b{white-space:nowrap;}
+  .cc-pill{display:inline-block; font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:99px; white-space:nowrap;}
+  .cc-pill.pend{background:#FFF1D1; color:#8a5d00;} .cc-pill.rep{background:#E3F6EC; color:#12744b;} .cc-pill.rev{background:#FDE5E3; color:#a8322b;} .cc-pill.neu{background:#EEF1F6; color:#44546d;} .cc-pill.anu{background:#EEF1F6; color:#8a94a6; text-decoration:line-through;}
+  .cc-num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;} .cc-out{color:#b03029; font-weight:700;} .cc-in{color:#12744b; font-weight:700;}
+  .cc-anulado td{opacity:.5;}
+  .cc-folio{font-weight:800; color:var(--navy-700); font-size:12px; white-space:nowrap;}
+  .cc-concepto b{display:block; font-size:13px;} .cc-concepto small{color:var(--muted); font-size:11px;}
+  .cc-tools{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;}
+  .cc-tools input[type=text],.cc-tools select,.cc-tools input[type=month]{padding:8px 10px; border:1px solid var(--border); border-radius:8px; font:500 12.5px 'Instrument Sans',sans-serif; background:#fff; color:var(--ink);}
+  .cc-tools .grow{flex:1; min-width:150px;} .cc-tools select{width:auto; max-width:100%;} .cc-tools input[type=month]{width:auto;}
+  .cc-tabla{overflow-x:auto; -webkit-overflow-scrolling:touch;} .cc-tabla table.data-table{min-width:1020px; width:100%;}
+  .cc-tabla .cc-concepto{min-width:210px; white-space:normal;}
+  .cc-act{border:0; background:transparent; cursor:pointer; font-size:14px; padding:3px 5px; border-radius:6px;} .cc-act:hover{background:#EEF1F6;}
+  .cc-denom{display:grid; grid-template-columns:70px 1fr 90px; gap:8px; align-items:center; margin-bottom:7px; font-size:13px;}
+  .cc-denom input{width:100%; padding:7px 9px; border:1px solid var(--border); border-radius:8px; font:600 13px 'Instrument Sans',sans-serif; text-align:right;}
+  .cc-denom .s{text-align:right; font-weight:700; font-variant-numeric:tabular-nums;}
+  .cc-arq-res{background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:11px 13px; margin-top:10px; font-size:13px;}
+  .cc-arq-res .r{display:flex; justify-content:space-between; padding:3px 0;} .cc-arq-res .r.t{border-top:1px solid var(--border); margin-top:4px; padding-top:7px; font-weight:800;}
+  .cc-lbl{font-size:10px; color:var(--muted); letter-spacing:.5px; text-transform:uppercase; font-weight:700; display:block; margin-bottom:5px;}
+  .cc-inp{width:100%; padding:9px 10px; border:1px solid var(--border); border-radius:8px; font:13px 'Instrument Sans',sans-serif; background:#fff; color:var(--ink);}
+  @media (max-width:900px){ .cc-top{grid-template-columns:1fr;} .cc-split{grid-template-columns:1fr;} .cc-formbox{position:static;} .cc-side{grid-template-columns:1fr;} }
+  @media (max-width:520px){ .cc-gauge .big{font-size:23px;} .cc-formbox .row2{grid-template-columns:1fr;} }
   /* ===== Banner de módulo (mismo lenguaje visual que Skin Fabric) ===== */
   .mod-hero{margin:0 0 16px; padding:18px 22px; border-radius:14px; color:#fff; position:relative; overflow:hidden; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
     background:radial-gradient(120% 160% at 100% 0%,#2a5fb0 0%,rgba(42,95,176,0) 55%),linear-gradient(135deg,#0B1628 0%,#1B3A6B 100%); box-shadow:0 4px 14px rgba(14,29,54,.18);}
@@ -785,6 +846,7 @@
     <button onclick="showScreen('cierre',this)">🧾 Cierre</button>
     <button data-admin style="display:none;" onclick="showScreen('comisiones',this)">💰 Comisiones</button>
     <button data-admin style="display:none;" onclick="showScreen('gastos',this)">💸 Gastos</button>
+    <button data-cc style="display:none;" onclick="showScreen('cajachica',this)">💵 Caja chica</button>
     <button data-doc style="display:none;" onclick="showScreen('dashboard',this)">📊 Dashboard</button>
     <button onclick="showScreen('crm',this)">💬 PRM/CRM</button>
   </nav>
@@ -1109,6 +1171,153 @@
           <button class="btn btn-teal" id="editg-btn-guardar" onclick="guardarEdicionGasto()">Guardar cambios</button>
           <button class="btn btn-ghost" onclick="cerrarEditarGasto()">Cancelar</button>
           <button class="btn" style="background:#fde8e8; color:#a11d1d; margin-left:auto; display:none;" id="editg-btn-eliminar" onclick="eliminarGastoDesdeModal()">🗑️ Eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAJA CHICA -->
+    <section class="screen" id="screen-cajachica">
+      <div class="mod-hero">
+        <div class="mod-hero-ico">💵</div>
+        <div class="mod-hero-txt"><h1>Caja chica</h1><p>Fondo fijo <b id="cc-h-fondo">—</b> · <b id="cc-h-mes">—</b></p></div>
+        <div class="mod-hero-act">
+          <button class="mod-hero-btn" type="button" id="cc-btn-arqueo" onclick="ccAbrirArqueo()">🧮 Arqueo de caja</button>
+          <button class="mod-hero-btn" type="button" id="cc-btn-cfg" style="display:none;" onclick="ccAbrirCfg()">⚙️ Fondo y alerta</button>
+          <button class="mod-hero-btn" type="button" onclick="ccExportarCSV()">⬇️ Exportar</button>
+        </div>
+      </div>
+
+      <div id="cc-aviso" style="display:none;"></div>
+
+      <!-- Caja sin abrir -->
+      <div class="card" id="cc-sinap" style="display:none;">
+        <div class="sec-title" style="margin-top:0;">Abrir la caja chica</div>
+        <p id="cc-sinap-txt" style="font-size:13px; color:var(--muted); margin:0 0 12px;"></p>
+        <div id="cc-sinap-form" style="display:none; gap:10px; align-items:flex-end; flex-wrap:wrap;">
+          <div><label class="cc-lbl">Fondo autorizado ($)</label><input type="number" id="cc-ap-fondo" class="cc-inp" style="width:170px;" min="1" step="0.01" value="5000"></div>
+          <div><label class="cc-lbl">Fecha de apertura</label><input type="date" id="cc-ap-fecha" class="cc-inp" style="width:170px;"></div>
+          <button class="btn btn-teal" type="button" id="cc-ap-btn" onclick="ccAbrirCaja()">✓ Abrir caja chica</button>
+        </div>
+      </div>
+
+      <div id="cc-main" style="display:none;">
+        <div id="cc-banner"></div>
+        <div class="cc-top">
+          <div class="cc-gauge">
+            <div class="t">Efectivo disponible</div>
+            <svg viewBox="0 0 200 118" aria-hidden="true">
+              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#EEF1F6" stroke-width="16" stroke-linecap="round"/>
+              <path id="cc-g-arc" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#E0A426" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 252"/>
+              <line id="cc-g-tick" x1="0" y1="0" x2="0" y2="0" stroke="#0E1D36" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="20" y="116" font-size="9" fill="#5B6B84" text-anchor="middle">$0</text>
+              <text x="180" y="116" font-size="9" fill="#5B6B84" text-anchor="middle" id="cc-g-max">$0</text>
+            </svg>
+            <div class="big" id="cc-g-saldo">$0</div>
+            <div class="sub" id="cc-g-pct">—</div>
+            <div class="cc-est warn" id="cc-g-est">—</div>
+          </div>
+          <div class="cc-kpis" id="cc-kpis"></div>
+        </div>
+
+        <div class="card">
+          <div class="cc-split">
+            <div>
+              <div class="cc-formbox">
+                <div class="cc-tabs"><button type="button" id="cc-tab-gasto" class="on" onclick="ccSetTab('gasto')">➕ Gasto</button><button type="button" id="cc-tab-repo" onclick="ccSetTab('repo')">🔄 Reposición</button></div>
+
+                <div id="cc-f-gasto">
+                  <div class="row2">
+                    <div class="gf"><label>Fecha</label><input type="date" id="cc-g-fecha"></div>
+                    <div class="gf"><label>Monto ($)</label><input type="number" id="cc-g-monto" min="0.01" step="0.01" placeholder="0.00" oninput="ccHintGasto()"></div>
+                  </div>
+                  <div id="cc-g-hint" class="cc-hint" style="margin:-4px 0 10px;"></div>
+                  <div class="gf"><label>Asociar a</label><select id="cc-g-unidad"></select></div>
+                  <div class="gf"><label>Categoría</label><select id="cc-g-cat"></select></div>
+                  <div class="gf"><label>Proveedor / a quién se pagó</label><input type="text" id="cc-g-prov" maxlength="120" placeholder="Ej. Papelería Central"></div>
+                  <div class="gf"><label>Descripción</label><textarea id="cc-g-desc" rows="2" maxlength="240" placeholder="¿En qué se gastó?"></textarea></div>
+                  <div class="gf"><label>Comprobante</label>
+                    <div class="cc-chips" id="cc-g-comp">
+                      <label class="cc-chip on"><input type="radio" name="cc-comp" value="Ticket" checked>🧾 Ticket</label>
+                      <label class="cc-chip"><input type="radio" name="cc-comp" value="Factura">📄 Factura</label>
+                      <label class="cc-chip"><input type="radio" name="cc-comp" value="Sin comprobante">⚠️ Sin comprobante</label>
+                    </div>
+                  </div>
+                  <div class="gf"><label class="cc-file" id="cc-g-file-l" style="text-transform:none; letter-spacing:0; font-size:12px; margin:0;"><input type="file" id="cc-g-file" accept="image/*" onchange="ccFileSel()"><span id="cc-g-file-t">📷 Adjuntar foto del ticket</span></label></div>
+                  <button class="btn btn-teal" type="button" id="cc-g-btn" style="width:100%;" onclick="ccGuardarGasto()">✓ Registrar gasto</button>
+                  <div class="cc-hint" style="text-align:center; margin-top:8px;">💡 Se suma automáticamente a Gastos y al Dashboard.</div>
+                </div>
+
+                <div id="cc-f-repo" style="display:none;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="cc-side">
+                <div class="cc-box"><div class="t"><span>🍩 Gasto por categoría</span><span id="cc-cat-total" style="text-transform:none; letter-spacing:0; color:var(--navy-900);"></span></div><div id="cc-cats"></div></div>
+                <div class="cc-box"><div class="t"><span>⏳ Pendiente de reponer</span><span id="cc-pend-total" style="text-transform:none; letter-spacing:0; color:#8a5d00;"></span></div><div id="cc-pend"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:6px;">
+            <div class="sec-title">Movimientos de caja</div>
+            <div class="cc-tools">
+              <span style="display:inline-flex; gap:5px; align-items:center;">
+                <button class="btn-sm btn-outline" type="button" onclick="ccMoverMes(-1)" aria-label="Mes anterior">‹</button>
+                <input type="month" id="cc-f-mes" onchange="ccRender()">
+                <button class="btn-sm btn-outline" type="button" onclick="ccMoverMes(1)" aria-label="Mes siguiente">›</button>
+              </span>
+              <input type="text" id="cc-f-buscar" class="grow" placeholder="Buscar concepto, proveedor o folio..." oninput="ccRenderTabla()">
+              <select id="cc-f-tipo" onchange="ccRenderTabla()"><option value="">Todos los movimientos</option><option value="gasto">Solo gastos</option><option value="reposicion">Solo reposiciones</option><option value="ajuste">Ajustes de arqueo</option></select>
+              <select id="cc-f-unidad" onchange="ccRenderTabla()"></select>
+              <select id="cc-f-estado" onchange="ccRenderTabla()"><option value="">Todos los estados</option><option value="pend">Por reponer</option><option value="rep">Repuesto</option><option value="anu">Anulado</option></select>
+            </div>
+            <div class="cc-tabla">
+              <table class="data-table">
+                <thead><tr><th>Fecha</th><th>Folio</th><th>Concepto</th><th>Categoría</th><th>Unidad</th><th>Comprob.</th><th style="text-align:right;">Salida</th><th style="text-align:right;">Entrada</th><th style="text-align:right;">Saldo</th><th>Estado</th><th>Registró</th><th style="width:80px;"></th></tr></thead>
+                <tbody id="cc-tbody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="cc-empty" style="display:none; margin-top:10px;">Sin movimientos para este filtro.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modales Caja chica -->
+    <div class="modal-bg" id="cc-m-arqueo">
+      <div class="modal-box" style="max-width:440px; text-align:left;">
+        <h3 style="margin:0 0 4px;">🧮 Arqueo de caja chica</h3>
+        <p style="margin:0 0 14px; font-size:12px; color:var(--muted);">Cuenta el efectivo físico y compáralo contra el saldo en libros.</p>
+        <div id="cc-arq-rows"></div>
+        <div class="cc-arq-res" id="cc-arq-res"></div>
+        <div style="margin-top:10px;"><label class="cc-lbl">Observaciones</label><textarea id="cc-arq-nota" rows="2" class="cc-inp" maxlength="240" placeholder="Opcional"></textarea></div>
+        <div style="display:flex; gap:10px; margin-top:12px;">
+          <button class="btn btn-teal" type="button" id="cc-arq-btn" onclick="ccRegistrarArqueo()">Registrar arqueo</button>
+          <button class="btn btn-ghost" type="button" onclick="ccCerrar('cc-m-arqueo')">Cancelar</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-bg" id="cc-m-anular">
+      <div class="modal-box" style="max-width:400px; text-align:left;">
+        <h3 style="margin:0 0 8px;">Anular movimiento</h3>
+        <p id="cc-anu-txt" style="margin:0 0 14px; font-size:13px; color:var(--muted);"></p>
+        <input type="text" id="cc-anu-motivo" class="cc-inp" maxlength="160" placeholder="Motivo de la anulación" style="margin-bottom:12px;">
+        <div style="display:flex; gap:10px;">
+          <button class="btn" type="button" id="cc-anu-btn" style="background:#fde8e8; color:#a11d1d;" onclick="ccConfirmarAnular()">🚫 Anular</button>
+          <button class="btn btn-ghost" type="button" onclick="ccCerrar('cc-m-anular')">Cancelar</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-bg" id="cc-m-cfg">
+      <div class="modal-box" style="max-width:380px; text-align:left;">
+        <h3 style="margin:0 0 12px;">⚙️ Fondo y alerta</h3>
+        <div style="margin-bottom:10px;"><label class="cc-lbl">Fondo autorizado ($)</label><input type="number" id="cc-cfg-fondo" class="cc-inp" min="1" step="0.01"></div>
+        <div style="margin-bottom:10px;"><label class="cc-lbl">Alerta de reposición (% del fondo)</label><input type="number" id="cc-cfg-alerta" class="cc-inp" min="1" max="90" step="1"></div>
+        <p style="font-size:11.5px; color:var(--muted); margin:0 0 12px;">Si cambias el fondo, la próxima reposición ya se calcula contra el nuevo monto.</p>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-teal" type="button" id="cc-cfg-btn" onclick="ccGuardarCfg()">Guardar</button>
+          <button class="btn btn-ghost" type="button" onclick="ccCerrar('cc-m-cfg')">Cancelar</button>
         </div>
       </div>
     </div>
@@ -1506,7 +1715,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   // ============================================================
   // Marca de versión visible en la esquina inferior derecha (muy discreta) — se actualiza en cada
   // entrega para poder confirmar de un vistazo si el navegador ya tiene el archivo más reciente.
-  const APP_VERSION = 'v1.17.2 · 2026-11-19';
+  const APP_VERSION = 'v1.19 · 2026-11-26';
   document.addEventListener('DOMContentLoaded', () => {
     const badge = document.getElementById('app-version-badge');
     if(badge) badge.textContent = APP_VERSION;
@@ -1722,6 +1931,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       case 'screen-cierre': cargarCierre(); break;
       case 'screen-dashboard': cargarDashboard(); break;
       case 'screen-gastos': cargarGastos(); break;
+      case 'screen-cajachica': cargarCajaChica(); break;
       case 'screen-comisiones':
         // si alguien está escribiendo un % en el editor, no se le borra lo que lleva escrito
         if(document.activeElement && document.activeElement.closest && document.activeElement.closest('#com-cards')) break;
@@ -1808,6 +2018,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     document.getElementById('userTag').textContent = '👤 ' + perfil.nombre;
     document.querySelectorAll('[data-admin]').forEach(el=> el.style.display = perfil.rol === 'admin' ? 'inline-flex' : 'none');
     document.querySelectorAll('[data-doc]').forEach(el=> el.style.display = perfil.rol !== 'recepcion' ? 'inline-flex' : 'none');
+    document.querySelectorAll('[data-cc]').forEach(el=> el.style.display = (perfil.rol === 'admin' || perfil.rol === 'recepcion') ? 'inline-flex' : 'none');
     document.getElementById('r-fecha').value = isoLocal(new Date());
     if(!document.getElementById('dash-mes').value) document.getElementById('dash-mes').value = mesActualISO();
     if(!document.getElementById('dash-dia').value) document.getElementById('dash-dia').value = isoLocal(new Date());
@@ -1933,7 +2144,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     const tbody = document.getElementById('gasto-tbody');
     if(!GASTO_ROWS.length) tbody.innerHTML = '<tr><td colspan="9" class="gasto-vacio">Cargando…</td></tr>';
     const { data, error } = await sb.from('gastos')
-      .select('id, fecha, categoria, monto, descripcion, facturacion, unidad, creado_por, created_at, edited_at, personal!gastos_creado_por_fkey(nombre)')
+      .select('id, fecha, categoria, monto, descripcion, facturacion, unidad, creado_por, created_at, edited_at, origen, personal!gastos_creado_por_fkey(nombre)')
       .order('fecha', {ascending:false}).order('created_at', {ascending:false}).limit(5000);
     if(req !== GASTO_REQ) return;
     if(error){ console.error('[Clinderm] Error cargando gastos:', error); tbody.innerHTML = '<tr><td colspan="9" class="gasto-vacio" style="color:#a11d1d;">No se pudieron cargar los gastos</td></tr>'; return; }
@@ -2021,6 +2232,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     empty.style.display = 'none';
     tbody.innerHTML = filas.map(g=>{
       const c = gastoCatInfo(g.categoria), f = gastoFactInfo(g.facturacion), u = gastoUniInfo(g.unidad);
+      // Gastos que vienen de Caja chica: solo lectura (se corrigen anulándolos en Caja chica)
+      const esCC = g.origen === 'caja_chica', mCC = esCC ? /^\[Caja chica ([^\]]+)\]\s*([\s\S]*)$/.exec(g.descripcion || '') : null;
+      const descHtml = mCC ? `<span class="gbadge" style="background:#E6F8F8; color:#0B6E6E; margin-right:6px;">💵 ${esc(mCC[1])}</span>${esc(mCC[2])}` : esc(g.descripcion);
+      const accion = () => esCC ? `<span title="Viene de Caja chica: para corregirlo, anúlalo desde ese módulo" style="opacity:.6;">🔒</span>` : `<span style="cursor:pointer;" title="Editar" onclick="abrirEditarGasto('${g.id}')">✏️</span>`;
       return `<tr>
         <td style="color:var(--muted); white-space:nowrap;">${fechaCorta(g.fecha)}</td>
         <td><span class="gbadge" style="background:${c.bg}; color:${c.color};">${c.label}</span></td>
@@ -2029,8 +2244,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <td><span class="gbadge" style="background:${f.bg}; color:${f.color};">${f.label}</span></td>
         <td style="font-weight:700;">${esc(g.personal ? g.personal.nombre : '—')}</td>
         <td style="color:var(--muted); white-space:nowrap; font-size:11.5px;">${fmtFechaHora(g.created_at)}</td>
-        <td>${esc(g.descripcion)}</td>
-        <td style="text-align:center;"><span style="cursor:pointer;" title="Editar" onclick="abrirEditarGasto('${g.id}')">✏️</span></td>
+        <td>${descHtml}</td>
+        <td style="text-align:center;">${accion()}</td>
       </tr>`;
     }).join('');
   }
@@ -2067,6 +2282,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   function abrirEditarGasto(id){
     const g = GASTO_ROWS.find(x=>x.id===id); if(!g) return;
+    if(g.origen === 'caja_chica'){ toast('🔒 Este gasto viene de Caja chica: para corregirlo, anúlalo desde ese módulo'); return; }
     GASTO_EDIT_ID = id;
     document.getElementById('editg-id').value = id;
     document.getElementById('editg-unidad').value = g.unidad;
@@ -3164,9 +3380,417 @@ ${pie(2 + idx)}
     if(id === 'cierre') cargarCierre();
     if(id === 'comisiones') cargarComisiones();
     if(id === 'gastos') cargarGastos();
+    if(id === 'cajachica') cargarCajaChica();
     if(id === 'dashboard') cargarDashboard();
     if(id === 'crm') crmTab('inactivos');
     if(id === 'config'){ cargarConfigUsuarios(); cargarConfigCatalogo(); }
+  }
+
+  // ============================================================
+  // CAJA CHICA — fondo fijo: gastos, reposiciones y arqueos (Admin y Recepción)
+  // Los folios, el saldo permitido y las reglas de anulación los valida la base de datos.
+  // ============================================================
+  const CC_UNIDADES = ['Clinderm','Mérida','Farmacia Mérida','Farmacia Polanco'];
+  const CC_CATS = [
+    {k:'limp', e:'🧻', n:'Limpieza y cafetería'}, {k:'pap', e:'📎', n:'Papelería y oficina'},
+    {k:'mens', e:'🚕', n:'Mensajería y transporte'}, {k:'mant', e:'🔧', n:'Mantenimiento menor'},
+    {k:'ins', e:'🧴', n:'Insumos menores de cabina'}, {k:'desp', e:'🍽️', n:'Despensa y atención al equipo'}, {k:'otro', e:'📦', n:'Otros'}
+  ];
+  const CC_DENOMS = [1000,500,200,100,50,20];
+  let CC_MOVS = [], CC_CFG = { fondo: 5000, alerta_pct: 25 }, CC_TAB = 'gasto', CC_ANULAR_ID = null, CC_REQ = 0, CC_INIT = false, CC_BUSY = false, CC_ARQ = null;
+
+  const ccEl = id => document.getElementById(id);
+  const ccEsAdmin = () => !!(MI_PERFIL && MI_PERFIL.rol === 'admin');
+  const ccVivos = () => CC_MOVS.filter(m => m.estado !== 'anu');
+  const ccEntrada = m => (m.tipo === 'apertura' || m.tipo === 'reposicion' || (m.tipo === 'ajuste' && Number(m.monto) > 0)) ? Math.abs(Number(m.monto)) : 0;
+  const ccSalida = m => (m.tipo === 'gasto' || (m.tipo === 'ajuste' && Number(m.monto) < 0)) ? Math.abs(Number(m.monto)) : 0;
+  const ccSaldo = () => ccVivos().reduce((a, m) => a + ccEntrada(m) - ccSalida(m), 0);
+  const ccPendientes = () => ccVivos().filter(m => m.tipo === 'gasto' && m.estado === 'pend');
+  const ccPendTotal = () => ccPendientes().reduce((a, m) => a + Number(m.monto), 0);
+  const ccCat = k => CC_CATS.find(c => c.k === k);
+  const ccFondo = () => Number(CC_CFG.fondo) || 0;
+  const ccAlerta = () => (Number(CC_CFG.alerta_pct) || 25) / 100;
+  function ccDia(iso){ if(!iso) return '—'; const p = iso.split('-'); return p[2] + ' ' + ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+p[1]-1]; }
+  function ccQuien(m){
+    if(MI_PERFIL && m.created_by === MI_PERFIL.id) return (MI_PERFIL.nombre || '').split(' ')[0];
+    const p = (PERSONAL_CACHE||[]).find(d => d.id === m.created_by);
+    return p ? p.nombre.replace(/^(Dra?\.|Cosm\.)\s*/,'').split(' ')[0] : 'Admin';
+  }
+  function ccErrMsg(e){
+    if(!e) return 'Error desconocido';
+    if(e.code === '42501') return 'No tienes permiso para esto, o estás fuera de tu horario de acceso.';
+    return e.message || 'Error desconocido';
+  }
+  function ccTablaFaltante(e){
+    const t = ((e && (e.message || '')) + ' ' + (e && e.code || '')).toLowerCase();
+    return t.indexOf('42p01') >= 0 || t.indexOf('pgrst205') >= 0 || t.indexOf('does not exist') >= 0 || t.indexOf('could not find the table') >= 0;
+  }
+
+  function ccInitUI(){
+    ccEl('cc-g-unidad').innerHTML = '<option value="">Seleccionar...</option>' + CC_UNIDADES.map(u => '<option>' + esc(u) + '</option>').join('');
+    ccEl('cc-g-cat').innerHTML = '<option value="">Seleccionar...</option>' + CC_CATS.map(c => '<option value="' + c.k + '">' + c.e + ' ' + esc(c.n) + '</option>').join('');
+    ccEl('cc-f-unidad').innerHTML = '<option value="">Todas las unidades</option>' + CC_UNIDADES.map(u => '<option>' + esc(u) + '</option>').join('');
+    ccEl('cc-g-fecha').value = isoLocal(new Date());
+    ccEl('cc-ap-fecha').value = isoLocal(new Date());
+    ccEl('cc-f-mes').value = mesActualISO();
+    document.querySelectorAll('#cc-g-comp .cc-chip').forEach(l => l.addEventListener('click', () => setTimeout(() => {
+      document.querySelectorAll('#cc-g-comp .cc-chip').forEach(x => x.classList.toggle('on', x.querySelector('input').checked));
+      ccHintGasto();
+    }, 0)));
+  }
+
+  async function ccFetchTodos(){
+    const out = []; const PAG = 1000;
+    for(let desde = 0; ; desde += PAG){
+      const { data, error } = await sb.from('caja_chica_mov').select('*').order('fecha', {ascending:true}).order('created_at', {ascending:true}).range(desde, desde + PAG - 1);
+      if(error) return { error };
+      out.push(...(data||[]));
+      if(!data || data.length < PAG) break;
+    }
+    return { data: out };
+  }
+
+  async function cargarCajaChica(){
+    if(!MI_PERFIL) return;
+    if(!CC_INIT){ ccInitUI(); CC_INIT = true; }
+    const req = ++CC_REQ;
+    const [rc, rm] = await Promise.all([
+      sb.from('caja_chica_config').select('fondo, alerta_pct').eq('id', 1).maybeSingle(),
+      ccFetchTodos()
+    ]);
+    if(req !== CC_REQ) return;
+    const aviso = ccEl('cc-aviso');
+    if(rm.error || rc.error){
+      const err = rm.error || rc.error;
+      console.error('[Clinderm] Error cargando caja chica:', err);
+      ccEl('cc-main').style.display = 'none'; ccEl('cc-sinap').style.display = 'none';
+      aviso.style.display = 'block';
+      aviso.innerHTML = ccTablaFaltante(err)
+        ? '<div class="cc-alert warn"><div class="grow">🛠️ El módulo de Caja chica todavía no está activado en la base de datos. Falta correr el script de instalación en Supabase.</div></div>'
+        : '<div class="cc-alert bad"><div class="grow">⚠️ No se pudo cargar la caja chica: ' + esc(ccErrMsg(err)) + '</div></div>';
+      return;
+    }
+    aviso.style.display = 'none';
+    if(rc.data) CC_CFG = rc.data;
+    CC_MOVS = rm.data || [];
+    ccRender();
+  }
+
+  function ccRender(){
+    const admin = ccEsAdmin();
+    ccEl('cc-btn-cfg').style.display = admin ? '' : 'none';
+    const abierta = CC_MOVS.some(m => m.tipo === 'apertura' && m.estado !== 'anu');
+    ccEl('cc-sinap').style.display = abierta ? 'none' : 'block';
+    ccEl('cc-main').style.display = abierta ? 'block' : 'none';
+    ccEl('cc-btn-arqueo').style.display = abierta ? '' : 'none';
+    if(!abierta){
+      ccEl('cc-sinap-txt').textContent = admin
+        ? 'Todavía no hay una apertura vigente. Captura el fondo autorizado y la fecha en que se entregó el efectivo para empezar a registrar gastos.'
+        : 'La caja chica todavía no se ha abierto. Pídele a Admin que la abra para poder registrar gastos.';
+      ccEl('cc-sinap-form').style.display = admin ? 'flex' : 'none';
+      ccEl('cc-h-fondo').textContent = moneyRound(ccFondo());
+      ccEl('cc-h-mes').textContent = nombreMes(ccEl('cc-f-mes').value || mesActualISO());
+      return;
+    }
+    ccRenderResumen(); ccRenderLateral(); ccRenderTabla();
+    if(CC_TAB === 'repo') ccRenderRepo();
+    ccHintGasto();
+  }
+
+  function ccSolicitudAbierta(){
+    const s = ccVivos().filter(m => m.tipo === 'solicitud' && m.estado === 'sol');
+    return s.length ? s[s.length - 1] : null;
+  }
+
+  function ccRenderResumen(){
+    const fondo = ccFondo(), alerta = ccAlerta(), s = ccSaldo();
+    const pct = fondo > 0 ? Math.max(0, Math.min(1, s / fondo)) : 0, L = Math.PI * 80;
+    const estado = pct < alerta ? 'bad' : (pct < 0.5 ? 'warn' : 'ok');
+    const arc = ccEl('cc-g-arc'); arc.setAttribute('stroke-dasharray', (L * pct) + ' ' + (L + 2));
+    arc.setAttribute('stroke', estado === 'bad' ? '#E0524A' : (estado === 'warn' ? '#E0A426' : '#1FA971'));
+    const th = Math.PI * (1 - alerta), tk = ccEl('cc-g-tick');
+    tk.setAttribute('x1', 100 + 66 * Math.cos(th)); tk.setAttribute('y1', 100 - 66 * Math.sin(th));
+    tk.setAttribute('x2', 100 + 94 * Math.cos(th)); tk.setAttribute('y2', 100 - 94 * Math.sin(th));
+    ccEl('cc-g-saldo').textContent = money(s);
+    ccEl('cc-g-pct').textContent = Math.round(pct * 100) + '% del fondo · alerta al ' + Math.round(alerta * 100) + '%';
+    const e = ccEl('cc-g-est'); e.className = 'cc-est ' + estado;
+    e.textContent = estado === 'bad' ? '🔴 Reponer ya' : (estado === 'warn' ? '🟡 Programar reposición' : '🟢 Fondo saludable');
+    ccEl('cc-g-max').textContent = moneyRound(fondo);
+    const mes = ccEl('cc-f-mes').value || mesActualISO();
+    const delMes = ccVivos().filter(m => m.tipo === 'gasto' && m.fecha.slice(0,7) === mes);
+    const gastado = delMes.reduce((a, m) => a + Number(m.monto), 0);
+    const pend = ccPendientes();
+    const repos = ccVivos().filter(m => m.tipo === 'reposicion' && m.fecha.slice(0,7) === mes);
+    ccEl('cc-kpis').innerHTML =
+      '<div class="kpi-card a"><div class="ico">💵</div><div class="l">Fondo autorizado</div><div class="v">' + moneyRound(fondo) + '</div><div class="ks">Fondo fijo</div></div>' +
+      '<div class="kpi-card b"><div class="ico">🧾</div><div class="l">Gastado en el mes</div><div class="v">' + money(gastado) + '</div><div class="ks">' + delMes.length + ' gasto' + (delMes.length === 1 ? '' : 's') + ' · ' + esc(nombreMes(mes)) + '</div></div>' +
+      '<div class="kpi-card c"><div class="ico">⏳</div><div class="l">Por reponer</div><div class="v">' + money(ccPendTotal()) + '</div><div class="ks">' + pend.length + ' gasto' + (pend.length === 1 ? '' : 's') + ' sin reponer</div></div>' +
+      '<div class="kpi-card d"><div class="ico">🔄</div><div class="l">Reposiciones del mes</div><div class="v">' + money(repos.reduce((a, m) => a + Number(m.monto), 0)) + '</div><div class="ks">' + repos.length + ' reposición' + (repos.length === 1 ? '' : 'es') + '</div></div>';
+    ccEl('cc-h-fondo').textContent = moneyRound(fondo); ccEl('cc-h-mes').textContent = nombreMes(mes);
+    const sol = ccSolicitudAbierta(); let b = '';
+    if(sol){
+      b = ccEsAdmin()
+        ? '<div class="cc-alert info"><div class="grow">📨 <b>Hay una solicitud de reposición por ' + money(sol.monto) + '</b> del ' + ccDia(sol.fecha) + '. Revisa los gastos pendientes y registra la reposición.</div><button class="btn btn-teal" type="button" onclick="ccSetTab(\'repo\')">Registrar reposición</button></div>'
+        : '<div class="cc-alert info"><div class="grow">📨 Solicitud de reposición por <b>' + money(sol.monto) + '</b> enviada el ' + ccDia(sol.fecha) + ' · en espera de Admin.</div></div>';
+    } else if(estado === 'bad'){
+      b = '<div class="cc-alert bad"><div class="grow">🔴 <b>El fondo está por debajo del ' + Math.round(alerta * 100) + '%.</b> Quedan ' + money(s) + ' de ' + moneyRound(fondo) + '. Solicita o registra la reposición para no quedarte sin efectivo.</div></div>';
+    } else if(estado === 'warn' && ccPendTotal() > 0){
+      b = '<div class="cc-alert warn"><div class="grow">🟡 Hay <b>' + money(ccPendTotal()) + '</b> en gastos sin reponer. A ' + moneyRound(fondo * alerta) + ' se activa la alerta roja.</div></div>';
+    }
+    ccEl('cc-banner').innerHTML = b;
+  }
+
+  function ccRenderLateral(){
+    const mes = ccEl('cc-f-mes').value || mesActualISO(), tot = {}; let sum = 0;
+    ccVivos().filter(m => m.tipo === 'gasto' && m.fecha.slice(0,7) === mes).forEach(m => { tot[m.categoria] = (tot[m.categoria] || 0) + Number(m.monto); sum += Number(m.monto); });
+    const arr = CC_CATS.map(c => ({ c: c, v: tot[c.k] || 0 })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+    ccEl('cc-cat-total').textContent = money(sum);
+    ccEl('cc-cats').innerHTML = arr.length
+      ? arr.map(x => '<div class="cc-bar"><div class="l"><span>' + x.c.e + ' ' + esc(x.c.n) + '</span><span>' + money(x.v) + '</span></div><div class="tr"><i style="width:' + Math.round(x.v / arr[0].v * 100) + '%"></i></div></div>').join('')
+      : '<div class="empty-state" style="padding:14px;">Sin gastos en este mes.</div>';
+    const p = ccPendientes(); ccEl('cc-pend-total').textContent = money(ccPendTotal());
+    ccEl('cc-pend').innerHTML = p.length
+      ? p.slice(-5).reverse().map(m => '<div class="cc-pend"><span>' + esc(m.concepto) + '<small>' + ccDia(m.fecha) + ' · ' + esc(m.unidad || '') + ' · ' + esc(m.folio) + '</small></span><b>' + money(m.monto) + '</b></div>').join('') +
+        (p.length > 5 ? '<div class="cc-hint" style="text-align:center;">+ ' + (p.length - 5) + ' más en la tabla</div>' : '')
+      : '<div class="empty-state" style="padding:14px;">Todo repuesto ✓</div>';
+  }
+
+  function ccFilasFiltradas(){
+    const mes = ccEl('cc-f-mes').value || mesActualISO(), q = ccEl('cc-f-buscar').value.trim().toLowerCase();
+    const ft = ccEl('cc-f-tipo').value, fu = ccEl('cc-f-unidad').value, fe = ccEl('cc-f-estado').value;
+    let run = 0; const todas = CC_MOVS.filter(m => m.tipo !== 'solicitud');
+    todas.forEach(m => { if(m.estado !== 'anu') run += ccEntrada(m) - ccSalida(m); m._saldo = run; });
+    return todas.filter(m => {
+      if(m.fecha.slice(0,7) !== mes) return false;
+      if(ft && m.tipo !== ft) return false;
+      if(fu && m.unidad !== fu) return false;
+      if(fe && m.estado !== fe) return false;
+      if(q && ((m.concepto || '') + ' ' + (m.proveedor || '') + ' ' + (m.folio || '')).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    }).reverse();
+  }
+
+  function ccRenderTabla(){
+    const filas = ccFilasFiltradas(), admin = ccEsAdmin();
+    ccEl('cc-tbody').innerHTML = filas.map(m => {
+      const c = m.categoria ? ccCat(m.categoria) : null; let est;
+      if(m.estado === 'anu') est = '<span class="cc-pill anu">Anulado</span>';
+      else if(m.tipo === 'gasto') est = m.estado === 'pend' ? '<span class="cc-pill pend">Por reponer</span>' : '<span class="cc-pill rep">Repuesto · ' + esc(m.rep_folio || '') + '</span>';
+      else if(m.tipo === 'reposicion') est = '<span class="cc-pill rep">Reposición</span>';
+      else if(m.tipo === 'ajuste') est = m.estado === 'ok' ? '<span class="cc-pill rep">Revisado</span>' : '<span class="cc-pill rev">Por revisar</span>';
+      else est = '<span class="cc-pill neu">Apertura</span>';
+      const comp = m.comprobante ? (m.comprobante === 'Sin comprobante' ? '<span class="cc-pill rev">Sin comp.</span>' : esc(m.comprobante)) : '—';
+      let acc = '';
+      if(m.comprobante_path) acc += '<button class="cc-act" type="button" title="Ver foto del comprobante" onclick="ccVerFoto(\'' + m.id + '\')">📎</button>';
+      if(admin && m.tipo === 'ajuste' && m.estado === 'rev') acc += '<button class="cc-act" type="button" title="Marcar como revisado" onclick="ccMarcarRevisado(\'' + m.id + '\')">✅</button>';
+      if(admin && m.tipo !== 'apertura' && m.estado !== 'anu') acc += '<button class="cc-act" type="button" title="Anular" onclick="ccPedirAnular(\'' + m.id + '\')">🚫</button>';
+      const ico = m.tipo === 'reposicion' ? '🔄 ' : (m.tipo === 'ajuste' ? '🧮 ' : (m.tipo === 'apertura' ? '🏦 ' : ''));
+      const extra = (m.proveedor || '') + (m.nota ? ' · ' + m.nota : '') + (m.motivo_anulacion ? ' · Motivo: ' + m.motivo_anulacion : '');
+      return '<tr class="' + (m.estado === 'anu' ? 'cc-anulado' : '') + '"><td>' + ccDia(m.fecha) + '</td><td class="cc-folio">' + esc(m.folio) + '</td>' +
+        '<td class="cc-concepto"><b>' + ico + esc(m.concepto) + '</b><small>' + esc(extra) + '</small></td>' +
+        '<td>' + (c ? c.e + ' ' + esc(c.n) : '—') + '</td><td>' + esc(m.unidad || '—') + '</td><td>' + comp + '</td>' +
+        '<td class="cc-num cc-out">' + (ccSalida(m) ? money(ccSalida(m)) : '') + '</td><td class="cc-num cc-in">' + (ccEntrada(m) ? money(ccEntrada(m)) : '') + '</td><td class="cc-num"><b>' + money(m._saldo) + '</b></td>' +
+        '<td>' + est + '</td><td>' + esc(ccQuien(m)) + '</td><td>' + acc + '</td></tr>';
+    }).join('');
+    ccEl('cc-empty').style.display = filas.length ? 'none' : 'block';
+  }
+
+  function ccMoverMes(d){
+    const [y0, m0] = (ccEl('cc-f-mes').value || mesActualISO()).split('-').map(Number);
+    let y = y0, m = m0 + d; if(m > 12){ m = 1; y++; } if(m < 1){ m = 12; y--; }
+    ccEl('cc-f-mes').value = y + '-' + String(m).padStart(2, '0'); ccRender();
+  }
+  function ccCerrar(id){ ccEl(id).classList.remove('show'); }
+
+  // ---------- Apertura / configuración ----------
+  async function ccAbrirCaja(){
+    if(CC_BUSY) return;
+    const fondo = parseFloat(ccEl('cc-ap-fondo').value), fecha = ccEl('cc-ap-fecha').value;
+    if(!(fondo > 0) || !fecha){ toast('⚠️ Captura el fondo y la fecha de apertura'); return; }
+    CC_BUSY = true; ccEl('cc-ap-btn').disabled = true;
+    const { error } = await sb.rpc('fn_cc_abrir', { p_fondo: fondo, p_fecha: fecha });
+    CC_BUSY = false; ccEl('cc-ap-btn').disabled = false;
+    if(error){ toast('⚠️ ' + ccErrMsg(error)); return; }
+    toast('✅ Caja chica abierta con ' + money(fondo)); cargarCajaChica();
+  }
+  function ccAbrirCfg(){ ccEl('cc-cfg-fondo').value = ccFondo(); ccEl('cc-cfg-alerta').value = Number(CC_CFG.alerta_pct) || 25; ccEl('cc-m-cfg').classList.add('show'); }
+  async function ccGuardarCfg(){
+    const fondo = parseFloat(ccEl('cc-cfg-fondo').value), alerta = parseFloat(ccEl('cc-cfg-alerta').value);
+    if(!(fondo > 0) || !(alerta >= 1 && alerta <= 90)){ toast('⚠️ Fondo mayor a 0 y alerta entre 1% y 90%'); return; }
+    ccEl('cc-cfg-btn').disabled = true;
+    const { data, error } = await sb.from('caja_chica_config').update({ fondo: fondo, alerta_pct: alerta, updated_by: MI_PERFIL.id, updated_at: new Date().toISOString() }).eq('id', 1).select('id');
+    ccEl('cc-cfg-btn').disabled = false;
+    if(error || !data || !data.length){ toast('⚠️ ' + (error ? ccErrMsg(error) : 'No tienes permiso para cambiar el fondo')); return; }
+    ccCerrar('cc-m-cfg'); toast('✅ Fondo y alerta actualizados'); cargarCajaChica();
+  }
+
+  // ---------- Gastos ----------
+  function ccHintGasto(){
+    const v = parseFloat(ccEl('cc-g-monto').value), s = ccSaldo(), h = ccEl('cc-g-hint');
+    const comp = document.querySelector('input[name=cc-comp]:checked'); let txt = '', cls = 'cc-hint';
+    if(v > 0){ if(v > s + 0.005){ txt = '⛔ El monto excede el efectivo disponible (' + money(s) + ').'; cls += ' bad'; } else { txt = 'Saldo después del gasto: ' + money(s - v); cls += ' ok'; } }
+    if(comp && comp.value === 'Sin comprobante') txt += (txt ? '<br>' : '') + '⚠️ Sin comprobante: Admin lo verá marcado.';
+    h.className = cls; h.innerHTML = txt;
+  }
+  function ccFileSel(){ const f = ccEl('cc-g-file').files[0]; ccEl('cc-g-file-t').textContent = f ? '✓ ' + f.name : '📷 Adjuntar foto del ticket'; ccEl('cc-g-file-l').classList.toggle('has', !!f); }
+  function ccComprimir(file){
+    return new Promise((resolve, reject) => {
+      const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => {
+        const max = 1400, k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        c.toBlob(b => b ? resolve(b) : reject(new Error('No se pudo procesar la imagen')), 'image/jpeg', 0.8);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('El archivo no es una imagen válida')); };
+      img.src = url;
+    });
+  }
+  async function ccGuardarGasto(){
+    if(CC_BUSY) return;
+    const monto = parseFloat(ccEl('cc-g-monto').value), fecha = ccEl('cc-g-fecha').value, uni = ccEl('cc-g-unidad').value, cat = ccEl('cc-g-cat').value;
+    const prov = ccEl('cc-g-prov').value.trim(), desc = ccEl('cc-g-desc').value.trim(), comp = document.querySelector('input[name=cc-comp]:checked').value;
+    if(!fecha || !uni || !cat || !(monto > 0) || !desc){ toast('⚠️ Completa fecha, monto, unidad, categoría y descripción'); return; }
+    if(monto > ccSaldo() + 0.005){ toast('⛔ El monto excede el efectivo disponible'); return; }
+    CC_BUSY = true; const btn = ccEl('cc-g-btn'); btn.disabled = true; btn.textContent = 'Guardando…';
+    try{
+      let path = null; const file = ccEl('cc-g-file').files[0];
+      if(file){
+        const blob = await ccComprimir(file);
+        const id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + '-' + Math.random().toString(16).slice(2));
+        path = fecha.slice(0, 7) + '/' + id + '.jpg';
+        const up = await sb.storage.from('caja-chica').upload(path, blob, { contentType: 'image/jpeg', upsert: false });
+        if(up.error){ toast('⚠️ No se pudo subir la foto: ' + ccErrMsg(up.error)); return; }
+      }
+      const { error } = await sb.from('caja_chica_mov').insert({ tipo: 'gasto', fecha: fecha, categoria: cat, unidad: uni, concepto: desc, proveedor: prov || null, monto: monto, comprobante: comp, comprobante_path: path });
+      if(error){ toast('⚠️ ' + ccErrMsg(error)); return; }
+      ['cc-g-monto','cc-g-prov','cc-g-desc'].forEach(i => { ccEl(i).value = ''; }); ccEl('cc-g-file').value = ''; ccFileSel(); ccEl('cc-g-hint').innerHTML = '';
+      toast('✅ Gasto registrado'); await cargarCajaChica();
+    } catch(e){ console.error('[Clinderm] Caja chica gasto:', e); toast('⚠️ ' + (e.message || 'No se pudo registrar el gasto')); }
+    finally { CC_BUSY = false; btn.disabled = false; btn.textContent = '✓ Registrar gasto'; }
+  }
+  async function ccVerFoto(id){
+    const m = CC_MOVS.find(x => x.id === id); if(!m || !m.comprobante_path) return;
+    const w = window.open('', '_blank');
+    const { data, error } = await sb.storage.from('caja-chica').createSignedUrl(m.comprobante_path, 120);
+    if(error || !data){ if(w) w.close(); toast('⚠️ No se pudo abrir la foto'); return; }
+    if(w) w.location.href = data.signedUrl; else window.location.href = data.signedUrl;
+  }
+
+  // ---------- Reposición ----------
+  function ccSetTab(t){
+    CC_TAB = t; ccEl('cc-tab-gasto').classList.toggle('on', t === 'gasto'); ccEl('cc-tab-repo').classList.toggle('on', t === 'repo');
+    ccEl('cc-f-gasto').style.display = t === 'gasto' ? 'block' : 'none'; ccEl('cc-f-repo').style.display = t === 'repo' ? 'block' : 'none';
+    if(t === 'repo') ccRenderRepo();
+  }
+  function ccRenderRepo(){
+    const s = ccSaldo(), fondo = ccFondo(), falta = Math.max(0, fondo - s), pend = ccPendientes(), pt = ccPendTotal(), sol = ccSolicitudAbierta(); let h = '';
+    if(!ccEsAdmin()){
+      h = '<div class="gf"><label>Monto sugerido</label><input type="text" value="' + esc(money(pt)) + '" disabled></div>' +
+        '<div class="cc-hint" style="margin:-4px 0 10px;">Cubre ' + pend.length + ' gasto' + (pend.length === 1 ? '' : 's') + ' pendiente' + (pend.length === 1 ? '' : 's') + ' · deja el fondo en ' + moneyRound(fondo) + '.</div>' +
+        '<div class="gf"><label>Nota para Admin</label><textarea id="cc-s-nota" rows="2" maxlength="240" placeholder="Opcional"></textarea></div>' +
+        (sol ? '<div class="cc-alert info" style="margin:0;">📨 Ya hay una solicitud de ' + money(sol.monto) + ' en espera.</div>'
+             : '<button class="btn btn-teal" type="button" style="width:100%;" ' + (pt > 0 ? '' : 'disabled') + ' onclick="ccSolicitarRepo()">📨 Solicitar reposición</button>');
+    } else {
+      const sug = sol ? Number(sol.monto) : falta;
+      h = '<div class="cc-hint" style="margin:0 0 10px;">Fondo ' + moneyRound(fondo) + ' − efectivo ' + money(s) + ' = <b>' + money(falta) + '</b> para llenarlo.</div>' +
+        '<div class="row2"><div class="gf"><label>Fecha</label><input type="date" id="cc-r-fecha" value="' + isoLocal(new Date()) + '"></div><div class="gf"><label>Monto ($)</label><input type="number" id="cc-r-monto" step="0.01" min="0.01" value="' + sug.toFixed(2) + '" oninput="ccHintRepo()"></div></div>' +
+        '<div id="cc-r-hint" class="cc-hint" style="margin:-4px 0 10px;"></div>' +
+        '<div class="gf"><label>Forma de entrega</label><select id="cc-r-forma"><option>Transferencia</option><option>Efectivo de caja general</option><option>Cheque</option></select></div>' +
+        '<div class="gf"><label>Referencia / folio</label><input type="text" id="cc-r-ref" maxlength="80" placeholder="Ej. ref. 884201"></div>' +
+        '<div class="row2"><div class="gf"><label>Entrega</label><input type="text" id="cc-r-ent" maxlength="80" value="' + esc((MI_PERFIL && MI_PERFIL.nombre) || '') + '"></div><div class="gf"><label>Recibe</label><input type="text" id="cc-r-rec" maxlength="80" placeholder="Responsable de caja"></div></div>' +
+        '<button class="btn btn-teal" type="button" id="cc-r-btn" style="width:100%;" onclick="ccGuardarRepo()">✓ Registrar reposición</button>';
+    }
+    ccEl('cc-f-repo').innerHTML = h; if(ccEsAdmin()) ccHintRepo();
+  }
+  function ccHintRepo(){
+    const v = parseFloat(ccEl('cc-r-monto').value), s = ccSaldo(), pt = ccPendTotal(), el = ccEl('cc-r-hint');
+    if(!(v > 0)){ el.className = 'cc-hint'; el.innerHTML = ''; return; }
+    if(s + v > ccFondo() + 0.005){ el.className = 'cc-hint bad'; el.innerHTML = '⛔ Excede el fondo autorizado por ' + money(s + v - ccFondo()) + '.'; return; }
+    el.className = 'cc-hint ok'; el.innerHTML = 'Efectivo después: ' + money(s + v) + (Math.abs(v - pt) < 0.005 ? ' · cubre todos los pendientes' : (v < pt ? ' · parcial, quedan ' + money(pt - v) + ' por reponer' : ''));
+  }
+  async function ccGuardarRepo(){
+    if(CC_BUSY) return;
+    const v = parseFloat(ccEl('cc-r-monto').value), f = ccEl('cc-r-fecha').value;
+    if(!f || !(v > 0)){ toast('⚠️ Captura fecha y monto'); return; }
+    if(ccSaldo() + v > ccFondo() + 0.005){ toast('⛔ La reposición excede el fondo autorizado'); return; }
+    CC_BUSY = true; ccEl('cc-r-btn').disabled = true;
+    const { data, error } = await sb.rpc('fn_cc_registrar_reposicion', { p_fecha: f, p_monto: v, p_forma: ccEl('cc-r-forma').value, p_ref: ccEl('cc-r-ref').value, p_entrega: ccEl('cc-r-ent').value, p_recibe: ccEl('cc-r-rec').value });
+    CC_BUSY = false;
+    if(error){ ccEl('cc-r-btn').disabled = false; toast('⚠️ ' + ccErrMsg(error)); return; }
+    toast('✅ Reposición ' + (data || '') + ' registrada'); await cargarCajaChica();
+  }
+  async function ccSolicitarRepo(){
+    if(CC_BUSY) return;
+    const pt = ccPendTotal(); if(!(pt > 0)){ toast('No hay gastos pendientes por reponer'); return; }
+    CC_BUSY = true;
+    const nota = (ccEl('cc-s-nota') && ccEl('cc-s-nota').value.trim()) || null;
+    const { error } = await sb.from('caja_chica_mov').insert({ tipo: 'solicitud', fecha: isoLocal(new Date()), concepto: 'Solicitud de reposición', monto: pt, nota: nota });
+    CC_BUSY = false;
+    if(error){ toast('⚠️ ' + ccErrMsg(error)); return; }
+    toast('📨 Solicitud enviada a Admin por ' + money(pt)); await cargarCajaChica();
+  }
+
+  // ---------- Anular / revisar ----------
+  function ccPedirAnular(id){
+    const m = CC_MOVS.find(x => x.id === id); if(!m) return; CC_ANULAR_ID = id;
+    ccEl('cc-anu-txt').innerHTML = '¿Anular <b>' + esc(m.folio) + '</b> · ' + esc(m.concepto) + ' por <b>' + money(Math.abs(m.monto)) + '</b>?' +
+      (m.tipo === 'reposicion' ? ' Los gastos que cubría vuelven a quedar por reponer.' : (m.tipo === 'gasto' ? ' El saldo se recalcula y el gasto también se quita de Gastos y del Dashboard.' : ' El saldo se recalcula y el registro queda como anulado.'));
+    ccEl('cc-anu-motivo').value = ''; ccEl('cc-m-anular').classList.add('show');
+  }
+  async function ccConfirmarAnular(){
+    const motivo = ccEl('cc-anu-motivo').value.trim(); if(!motivo){ toast('⚠️ Escribe el motivo'); return; }
+    if(CC_BUSY) return; CC_BUSY = true; ccEl('cc-anu-btn').disabled = true;
+    const { data, error } = await sb.from('caja_chica_mov').update({ estado: 'anu', motivo_anulacion: motivo }).eq('id', CC_ANULAR_ID).select('id');
+    CC_BUSY = false; ccEl('cc-anu-btn').disabled = false;
+    if(error || !data || !data.length){ toast('⚠️ ' + (error ? ccErrMsg(error) : 'No tienes permiso para anular')); return; }
+    ccCerrar('cc-m-anular'); toast('🚫 Movimiento anulado'); cargarCajaChica();
+  }
+  async function ccMarcarRevisado(id){
+    const { data, error } = await sb.from('caja_chica_mov').update({ estado: 'ok' }).eq('id', id).select('id');
+    if(error || !data || !data.length){ toast('⚠️ ' + (error ? ccErrMsg(error) : 'No tienes permiso')); return; }
+    toast('✅ Arqueo marcado como revisado'); cargarCajaChica();
+  }
+
+  // ---------- Arqueo ----------
+  function ccAbrirArqueo(){
+    ccEl('cc-arq-rows').innerHTML = CC_DENOMS.map(d => '<div class="cc-denom"><span>$' + d.toLocaleString('es-MX') + '</span><input type="number" min="0" step="1" id="cc-dn-' + d + '" placeholder="0" oninput="ccCalcArqueo()"><span class="s" id="cc-ds-' + d + '">$0</span></div>').join('') +
+      '<div class="cc-denom"><span>Monedas</span><input type="number" min="0" step="0.5" id="cc-dn-mon" placeholder="0.00" oninput="ccCalcArqueo()"><span class="s" id="cc-ds-mon">$0</span></div>' +
+      '<div class="cc-denom"><span style="font-size:12px;">Tickets por reponer</span><span></span><span class="s">' + esc(money(ccPendTotal())) + '</span></div>';
+    ccEl('cc-arq-nota').value = ''; ccCalcArqueo(); ccEl('cc-m-arqueo').classList.add('show');
+  }
+  function ccCalcArqueo(){
+    let efectivo = 0;
+    CC_DENOMS.forEach(d => { const n = parseFloat(ccEl('cc-dn-' + d).value) || 0; efectivo += n * d; ccEl('cc-ds-' + d).textContent = moneyRound(n * d); });
+    const mon = parseFloat(ccEl('cc-dn-mon').value) || 0; efectivo += mon; ccEl('cc-ds-mon').textContent = money(mon);
+    const libros = ccSaldo(), dif = Math.round((efectivo - libros) * 100) / 100, cuadra = Math.abs(dif) < 0.005;
+    ccEl('cc-arq-res').innerHTML = '<div class="r"><span>Efectivo contado</span><b>' + money(efectivo) + '</b></div><div class="r"><span>Saldo en libros</span><b>' + money(libros) + '</b></div>' +
+      '<div class="r t"><span>Diferencia</span><b class="' + (cuadra ? 'cc-in' : 'cc-out') + '">' + (cuadra ? '✓ Cuadra' : (dif > 0 ? 'Sobrante ' : 'Faltante ') + money(Math.abs(dif))) + '</b></div>';
+    CC_ARQ = { efectivo: efectivo, dif: dif };
+  }
+  async function ccRegistrarArqueo(){
+    const a = CC_ARQ; if(!a || a.efectivo === 0){ toast('⚠️ Captura el conteo de efectivo'); return; }
+    if(Math.abs(a.dif) < 0.005){ ccCerrar('cc-m-arqueo'); toast('✅ La caja cuadra: no hay ajuste que registrar'); return; }
+    if(CC_BUSY) return; CC_BUSY = true; ccEl('cc-arq-btn').disabled = true;
+    const { error } = await sb.from('caja_chica_mov').insert({ tipo: 'ajuste', fecha: isoLocal(new Date()), concepto: 'Ajuste por arqueo (' + (a.dif > 0 ? 'sobrante' : 'faltante') + ')', monto: a.dif, nota: ccEl('cc-arq-nota').value.trim() || null });
+    CC_BUSY = false; ccEl('cc-arq-btn').disabled = false;
+    if(error){ toast('⚠️ ' + ccErrMsg(error)); return; }
+    ccCerrar('cc-m-arqueo'); toast('🧮 Arqueo registrado con diferencia de ' + money(Math.abs(a.dif)) + ' · queda por revisar'); cargarCajaChica();
+  }
+
+  // ---------- Exportar ----------
+  function ccExportarCSV(){
+    const filas = ccFilasFiltradas();
+    if(!filas.length){ toast('⚠️ No hay movimientos para exportar con este filtro'); return; }
+    const est = m => m.estado === 'anu' ? 'Anulado' : (m.tipo === 'gasto' ? (m.estado === 'pend' ? 'Por reponer' : 'Repuesto ' + (m.rep_folio || '')) : (m.tipo === 'ajuste' ? (m.estado === 'ok' ? 'Revisado' : 'Por revisar') : ''));
+    const header = ['Fecha','Folio','Tipo','Concepto','Proveedor','Categoría','Unidad','Comprobante','Salida','Entrada','Saldo','Estado','Registró','Nota / motivo'];
+    const csv = [header].concat(filas.slice().reverse().map(m => [
+      fechaCorta(m.fecha), m.folio, m.tipo, m.concepto, m.proveedor || '', m.categoria ? ccCat(m.categoria).n : '', m.unidad || '', m.comprobante || '',
+      ccSalida(m) || '', ccEntrada(m) || '', m._saldo, est(m), ccQuien(m), (m.nota || '') + (m.motivo_anulacion ? ' Motivo: ' + m.motivo_anulacion : '')
+    ])).map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+    const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'caja_chica_' + (ccEl('cc-f-mes').value || mesActualISO()) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
 
   // ============================================================
