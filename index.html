@@ -1534,7 +1534,7 @@
         </div>
         <div class="card" style="grid-column:1 / -1;">
           <h3>💊 Catálogo de farmacia</h3>
-          <div class="field-wrap"><label>Buscar producto</label><input type="text" id="cfg-farmacia-buscar" placeholder="Escribe al menos 3 letras para buscar (catálogo de ~1,500 productos)…" oninput="onCfgFarmaciaBuscar()"></div>
+          <div class="field-wrap"><label>Buscar producto</label><input type="text" id="cfg-farmacia-buscar" placeholder="Escribe al menos 3 letras para buscar (catálogo de farmacia)…" oninput="onCfgFarmaciaBuscar()"></div>
           <table id="cfg-tabla-farmacia" class="data-table" style="display:none;">
             <tr><th>Nombre</th><th>Precio</th><th>Activo</th><th></th></tr>
           </table>
@@ -1547,7 +1547,7 @@
               <div class="field-wrap"><label>Precio</label><input type="number" id="fp-precio" placeholder="0.00"></div>
             </div>
             <button class="btn btn-teal" style="margin-top:6px;" onclick="crearProductoFarmacia()">Agregar producto</button>
-            <div style="margin-top:10px; font-size:12px; color:var(--muted);">Para cargar el catálogo completo de golpe (~1,500 productos), comparte el archivo para hacer la importación masiva.</div>
+            <div style="margin-top:10px; font-size:12px; color:var(--muted);">Para cargar el catálogo completo de golpe, comparte el archivo para hacer la importación masiva.</div>
           </div>
         </div>
         <div class="card">
@@ -1715,7 +1715,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   // ============================================================
   // Marca de versión visible en la esquina inferior derecha (muy discreta) — se actualiza en cada
   // entrega para poder confirmar de un vistazo si el navegador ya tiene el archivo más reciente.
-  const APP_VERSION = 'v1.20 · 2026-11-26';
+  const APP_VERSION = 'v1.21 · 2026-11-27';
   document.addEventListener('DOMContentLoaded', () => {
     const badge = document.getElementById('app-version-badge');
     if(badge) badge.textContent = APP_VERSION;
@@ -5944,7 +5944,7 @@ ${pie(2 + idx)}
       }
       tabla.innerHTML = '<tr><th>Nombre</th><th>Precio</th><th>Activo</th><th></th></tr>' + data.map(p=>`
         <tr>
-          <td>${esc(p.nombre)}</td>
+          <td><input type="text" value="${esc(p.nombre)}" maxlength="160" style="width:100%; min-width:260px;" aria-label="Nombre del producto" title="Edita el nombre y presiona Enter o sal del campo para guardar" onchange="guardarNombreProductoFarmacia('${p.id}', this)"></td>
           <td><input type="number" value="${p.precio}" style="width:100px;" onchange="guardarPrecioProductoFarmacia('${p.id}', this.value)"></td>
           <td><input type="checkbox" ${p.activo?'checked':''} onchange="toggleProductoFarmaciaActivo('${p.id}', this.checked)"></td>
           <td></td>
@@ -5952,6 +5952,19 @@ ${pie(2 + idx)}
       tabla.style.display = 'table';
       empty.style.display = 'none';
     }, 350);
+  }
+
+  // Renombrar productos de farmacia (admin). Las ventas ya registradas conservan el nombre con el que se capturaron.
+  async function guardarNombreProductoFarmacia(id, input){
+    const nuevo = (input.value || '').replace(/\s+/g,' ').trim();
+    if(!nuevo){ toast('⚠️ El nombre no puede quedar vacío'); onCfgFarmaciaBuscar(); return; }
+    const { data: dup } = await sb.from('farmacia_productos').select('id').ilike('nombre', nuevo.replace(/[%_\\]/g, m=>'\\'+m)).neq('id', id).limit(1);
+    if(dup && dup.length){ toast('⚠️ Ya existe un producto con ese nombre'); onCfgFarmaciaBuscar(); return; }
+    const { error } = await sb.from('farmacia_productos').update({ nombre: nuevo }).eq('id', id);
+    if(error){ toast('⚠️ ' + error.message); onCfgFarmaciaBuscar(); return; }
+    input.value = nuevo;
+    toast('✅ Nombre actualizado');
+    cargarCatalogoFarmacia(); // refresca el catálogo del Registro
   }
 
   async function guardarPrecioProductoFarmacia(id, precio){
