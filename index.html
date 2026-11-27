@@ -1715,7 +1715,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   // ============================================================
   // Marca de versión visible en la esquina inferior derecha (muy discreta) — se actualiza en cada
   // entrega para poder confirmar de un vistazo si el navegador ya tiene el archivo más reciente.
-  const APP_VERSION = 'v1.19 · 2026-11-26';
+  const APP_VERSION = 'v1.20 · 2026-11-26';
   document.addEventListener('DOMContentLoaded', () => {
     const badge = document.getElementById('app-version-badge');
     if(badge) badge.textContent = APP_VERSION;
@@ -5869,12 +5869,27 @@ ${pie(2 + idx)}
     tabla.innerHTML = '<tr><th>Categoría</th><th>Nombre</th><th>Precio</th><th>Activo</th><th></th></tr>' + (data||[]).map(s=>`
       <tr>
         <td>${esc(nombreCat[s.motivo] || s.motivo)}</td>
-        <td>${esc(s.tipo_consulta)}</td>
+        <td>${s.motivo === 'PROCEDIMIENTOS'
+          ? `<input type="text" value="${esc(s.tipo_consulta)}" maxlength="120" style="width:100%; min-width:220px;" aria-label="Nombre del procedimiento" title="Edita el nombre y presiona Enter o sal del campo para guardar" onchange="guardarNombreServicio('${s.id}', this)">`
+          : esc(s.tipo_consulta)}</td>
         <td><input type="number" value="${s.precio}" style="width:100px;" onchange="guardarPrecioServicio('${s.id}', this.value)"></td>
         <td><input type="checkbox" ${s.activo?'checked':''} onchange="toggleServicioActivo('${s.id}', this.checked)"></td>
         <td></td>
       </tr>`).join('');
     document.getElementById('cfg-catalogo-empty').style.display = (data && data.length) ? 'none' : 'block';
+  }
+
+  // Renombrar procedimientos (admin). Las consultas ya registradas conservan el nombre con el que se capturaron.
+  async function guardarNombreServicio(id, input){
+    const nuevo = (input.value || '').replace(/\s+/g,' ').trim();
+    if(!nuevo){ toast('⚠️ El nombre no puede quedar vacío'); cargarConfigCatalogo(); return; }
+    const { data: dup } = await sb.from('catalogo_servicios').select('id').eq('motivo','PROCEDIMIENTOS').ilike('tipo_consulta', nuevo.replace(/[%_\\]/g, m=>'\\'+m)).neq('id', id).limit(1);
+    if(dup && dup.length){ toast('⚠️ Ya existe un procedimiento con ese nombre'); cargarConfigCatalogo(); return; }
+    const { error } = await sb.from('catalogo_servicios').update({ tipo_consulta: nuevo }).eq('id', id).eq('motivo','PROCEDIMIENTOS');
+    if(error){ toast('⚠️ ' + error.message); cargarConfigCatalogo(); return; }
+    toast('✅ Nombre actualizado');
+    cargarConfigCatalogo();
+    cargarCatalogoServicios();
   }
 
   async function guardarPrecioServicio(id, precio){
