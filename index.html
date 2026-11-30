@@ -1715,7 +1715,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   // ============================================================
   // Marca de versión visible en la esquina inferior derecha (muy discreta) — se actualiza en cada
   // entrega para poder confirmar de un vistazo si el navegador ya tiene el archivo más reciente.
-  const APP_VERSION = 'v1.21 · 2026-11-27';
+  const APP_VERSION = 'v1.22 · 2026-11-30';
   document.addEventListener('DOMContentLoaded', () => {
     const badge = document.getElementById('app-version-badge');
     if(badge) badge.textContent = APP_VERSION;
@@ -5816,7 +5816,7 @@ ${pie(2 + idx)}
         <td><input type="checkbox" ${p.activo?'checked':''} onchange="togglePersonalActivo('${p.id}', this.checked)"></td>
         <td>
           <span style="cursor:pointer;" title="Editar nombre" onclick="abrirEditarNombrePersonal('${p.id}','${esc(p.nombre).replace(/'/g,"\\'")}')">✏️</span> ·
-          <span style="cursor:pointer; color:var(--teal-dark); font-weight:700;" onclick="abrirDarAcceso('${p.id}','${esc(p.nombre).replace(/'/g,"\\'")}')">Dar acceso</span>${puedeEliminar ? ` ·
+          <span style="cursor:pointer; color:var(--teal-dark); font-weight:700;" onclick="abrirDarAcceso('${p.id}','${esc(p.nombre).replace(/'/g,"\\'")}','${esc(p.rol)}')">Dar acceso</span>${puedeEliminar ? ` ·
           <span style="cursor:pointer;" onclick="confirmarEliminarPersonal('${p.id}', null, '${esc(p.nombre).replace(/'/g,"\\'")}')">🗑️</span>` : ''}
         </td>
       </tr>`).join('');
@@ -6033,12 +6033,12 @@ ${pie(2 + idx)}
     }
   }
 
-  function abrirDarAcceso(personalId, nombre){
+  function abrirDarAcceso(personalId, nombre, rol){
     mostrarPrompt({ titulo:'Correo de acceso', mensaje:`Correo para <b>${esc(nombre)}</b>:`, tipo:'email', placeholder:'correo@clinderm.mx', icono:'✉️' }, (email)=>{
       if(!email) return;
       mostrarPrompt({ titulo:'Contraseña temporal', mensaje:`Contraseña para <b>${esc(nombre)}</b> (mínimo 8 caracteres):`, tipo:'password', placeholder:'••••••••', icono:'🔑' }, (password)=>{
         if(!password) return;
-        llamarPersonalAdmin({ action:'create_user', personal_id: personalId, email, password })
+        llamarPersonalAdmin({ action:'create_user', personal_id: personalId, rol: rol || 'doctor', email, password })
           .then(()=>{ toast('✅ Acceso creado'); cargarConfigUsuarios(); cargarDoctores(); })
           .catch(err=>{ console.error('[Clinderm] Error dando acceso:', err); toast('⚠️ ' + err.message); });
       });
