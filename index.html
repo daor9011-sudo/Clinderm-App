@@ -1194,7 +1194,7 @@
         <div class="sec-title" style="margin-top:0;">Abrir la caja chica</div>
         <p id="cc-sinap-txt" style="font-size:13px; color:var(--muted); margin:0 0 12px;"></p>
         <div id="cc-sinap-form" style="display:none; gap:10px; align-items:flex-end; flex-wrap:wrap;">
-          <div><label class="cc-lbl">Fondo autorizado ($)</label><input type="number" id="cc-ap-fondo" class="cc-inp" style="width:170px;" min="1" step="0.01" value="5000"></div>
+          <div><label class="cc-lbl">Fondo autorizado ($)</label><input type="number" id="cc-ap-fondo" class="cc-inp" style="width:170px;" min="1" step="0.01" value="5000" oninput="this.dataset.tocado='1'"></div>
           <div><label class="cc-lbl">Fecha de apertura</label><input type="date" id="cc-ap-fecha" class="cc-inp" style="width:170px;"></div>
           <button class="btn btn-teal" type="button" id="cc-ap-btn" onclick="ccAbrirCaja()">✓ Abrir caja chica</button>
         </div>
@@ -1715,7 +1715,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   // ============================================================
   // Marca de versión visible en la esquina inferior derecha (muy discreta) — se actualiza en cada
   // entrega para poder confirmar de un vistazo si el navegador ya tiene el archivo más reciente.
-  const APP_VERSION = 'v1.22 · 2026-11-30';
+  const APP_VERSION = 'v1.23 · 2026-12-01';
   document.addEventListener('DOMContentLoaded', () => {
     const badge = document.getElementById('app-version-badge');
     if(badge) badge.textContent = APP_VERSION;
@@ -3488,6 +3488,7 @@ ${pie(2 + idx)}
         ? 'Todavía no hay una apertura vigente. Captura el fondo autorizado y la fecha en que se entregó el efectivo para empezar a registrar gastos.'
         : 'La caja chica todavía no se ha abierto. Pídele a Admin que la abra para poder registrar gastos.';
       ccEl('cc-sinap-form').style.display = admin ? 'flex' : 'none';
+      if(ccFondo() > 0 && !ccEl('cc-ap-fondo').dataset.tocado) ccEl('cc-ap-fondo').value = ccFondo(); // reabrir con el fondo autorizado vigente
       ccEl('cc-h-fondo').textContent = moneyRound(ccFondo());
       ccEl('cc-h-mes').textContent = nombreMes(ccEl('cc-f-mes').value || mesActualISO());
       return;
@@ -3561,6 +3562,8 @@ ${pie(2 + idx)}
     let run = 0; const todas = CC_MOVS.filter(m => m.tipo !== 'solicitud');
     todas.forEach(m => { if(m.estado !== 'anu') run += ccEntrada(m) - ccSalida(m); m._saldo = run; });
     return todas.filter(m => {
+      // el saldo inicial vigente siempre se ve (aunque sea de un mes anterior) para poder consultarlo o corregirlo
+      if(m.tipo === 'apertura' && m.estado !== 'anu' && !ft && !fu && !fe && !q) return true;
       if(m.fecha.slice(0,7) !== mes) return false;
       if(ft && m.tipo !== ft) return false;
       if(fu && m.unidad !== fu) return false;
@@ -3584,6 +3587,8 @@ ${pie(2 + idx)}
       if(m.comprobante_path) acc += '<button class="cc-act" type="button" title="Ver foto del comprobante" onclick="ccVerFoto(\'' + m.id + '\')">📎</button>';
       if(admin && m.tipo === 'ajuste' && m.estado === 'rev') acc += '<button class="cc-act" type="button" title="Marcar como revisado" onclick="ccMarcarRevisado(\'' + m.id + '\')">✅</button>';
       if(admin && m.tipo !== 'apertura' && m.estado !== 'anu') acc += '<button class="cc-act" type="button" title="Anular" onclick="ccPedirAnular(\'' + m.id + '\')">🚫</button>';
+      // La apertura solo se corrige mientras no haya otros movimientos vigentes (gastos, reposiciones o arqueos)
+      if(admin && m.tipo === 'apertura' && m.estado !== 'anu' && !ccVivos().some(x => x.tipo !== 'apertura' && x.tipo !== 'solicitud')) acc += '<button class="cc-act" type="button" title="Corregir apertura (anular y abrir de nuevo con el monto correcto)" onclick="ccPedirAnular(\'' + m.id + '\')">✏️</button>';
       const ico = m.tipo === 'reposicion' ? '🔄 ' : (m.tipo === 'ajuste' ? '🧮 ' : (m.tipo === 'apertura' ? '🏦 ' : ''));
       const extra = (m.proveedor || '') + (m.nota ? ' · ' + m.nota : '') + (m.motivo_anulacion ? ' · Motivo: ' + m.motivo_anulacion : '');
       return '<tr class="' + (m.estado === 'anu' ? 'cc-anulado' : '') + '"><td>' + ccDia(m.fecha) + '</td><td class="cc-folio">' + esc(m.folio) + '</td>' +
@@ -3735,7 +3740,7 @@ ${pie(2 + idx)}
   function ccPedirAnular(id){
     const m = CC_MOVS.find(x => x.id === id); if(!m) return; CC_ANULAR_ID = id;
     ccEl('cc-anu-txt').innerHTML = '¿Anular <b>' + esc(m.folio) + '</b> · ' + esc(m.concepto) + ' por <b>' + money(Math.abs(m.monto)) + '</b>?' +
-      (m.tipo === 'reposicion' ? ' Los gastos que cubría vuelven a quedar por reponer.' : (m.tipo === 'gasto' ? ' El saldo se recalcula y el gasto también se quita de Gastos y del Dashboard.' : ' El saldo se recalcula y el registro queda como anulado.'));
+      (m.tipo === 'reposicion' ? ' Los gastos que cubría vuelven a quedar por reponer.' : (m.tipo === 'gasto' ? ' El saldo se recalcula y el gasto también se quita de Gastos y del Dashboard.' : (m.tipo === 'apertura' ? ' La caja quedará sin abrir y podrás abrirla de nuevo con el monto y la fecha correctos. La apertura anulada se conserva en el historial.' : ' El saldo se recalcula y el registro queda como anulado.')));
     ccEl('cc-anu-motivo').value = ''; ccEl('cc-m-anular').classList.add('show');
   }
   async function ccConfirmarAnular(){
